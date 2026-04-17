@@ -4,25 +4,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RASINFORMATICA</title>
+    <title>Enfermagem Saúde & Cuidado</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d1e9f0 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .conteudo-principal {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px 30px;
+            margin: 30px auto;
+            max-width: 1200px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .titulo-principal {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #1a6b8a;
+        }
+
+        .titulo-principal span {
+            background: linear-gradient(135deg, #1a6b8a, #2c9b7a);
+            padding: 10px 30px;
+            border-radius: 50px;
+            color: white;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(26, 107, 138, 0.3);
+        }
+
+        .botoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .botao {
+            background: #e8f4f8;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #1a6b8a;
+            border: 1px solid #b8dde8;
+        }
+
+        .botao:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 107, 138, 0.2);
+        }
+
+        .botao.ativo {
+            background: linear-gradient(135deg, #1a6b8a, #2c9b7a);
+            color: white;
+            border: none;
+        }
+
+        .abas-textos {
+            margin-top: 20px;
+        }
+
+        .aba-conteudo {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .aba-conteudo.ativo {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .aba-conteudo-titulo-principal {
+            font-size: 1.8rem;
+            color: #1a6b8a;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .aba-conteudo-titulo-secundario {
+            font-size: 1.2rem;
+            color: #2c9b7a;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        .contador {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contador-digito {
+            text-align: center;
+            background: linear-gradient(135deg, #1a6b8a, #2c9b7a);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 100px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contador-digito-numero {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .contador-digito-texto {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            background: #1a6b8a;
+            padding: 25px 40px;
+            border-radius: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 30px auto 20px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        footer a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        footer a:hover {
+            transform: translateY(-5px);
+        }
+
+        footer img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        footer p {
+            color: white;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .titulo-principal {
+                font-size: 1.8rem;
+            }
+            
+            .botao {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .contador-digito {
+                min-width: 70px;
+                padding: 15px;
+            }
+            
+            .contador-digito-numero {
+                font-size: 1.5rem;
+            }
+            
+            footer {
+                gap: 20px;
+            }
+            
+            footer img {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
 </head>
 
 <body>
     <section class="conteudo-principal">
-        <h2 class="titulo-principal"> <span>RASINFORMATICA </span></h2>
+        <h2 class="titulo-principal"> <span>🏥 Enfermagem & Saúde</span></h2>
         <div class="conteudo">
             <div class="botoes">
-                <button class="botao ativo">Formatação</button>
-                <button class="botao">Acelaração do sistema</button>
-                <button class="botao">Criação de pendrive bootavel</button>
-                <button class="botao">Atualização de sistema</button>
+                <button class="botao ativo">🩺 Cuidados Básicos</button>
+                <button class="botao">💉 Curativos</button>
+                <button class="botao">🌡️ Aferição de Sinais</button>
+                <button class="botao">💊 Administração de Medicamentos</button>
             </div>
             <div class="abas-textos">
                 <div class="aba-conteudo ativo">
-                    <h3 class="aba-conteudo-titulo-principal">montagens e desmontagens de pc</h3>
-                    <h4 class="aba-conteudo-titulo-secundario">mão de obra especializada</h4>
+                    <h3 class="aba-conteudo-titulo-principal">Cuidados Essenciais de Enfermagem</h3>
+                    <h4 class="aba-conteudo-titulo-secundario">Higiene, conforto e prevenção de lesões</h4>
                     <div class="contador">
                         <div class="contador-digito">
                             <p class="contador-digito-numero" id="dias0"></p>
@@ -43,8 +257,8 @@
                     </div>
                 </div>
                 <div class="aba-conteudo">
-                    <h3 class="aba-conteudo-titulo-principal">upgrade de hd por ssd</h3>
-                    <h4 class="aba-conteudo-titulo-secundario">Ativação via kms do windows</h4>
+                    <h3 class="aba-conteudo-titulo-principal">Técnicas de Curativos</h3>
+                    <h4 class="aba-conteudo-titulo-secundario">Limpeza, cobertura e prevenção de infecções</h4>
                     <div class="contador">
                         <div class="contador-digito">
                             <p class="contador-digito-numero" id="dias1"></p>
@@ -65,8 +279,8 @@
                     </div>
                 </div>
                 <div class="aba-conteudo">
-                    <h3 class="aba-conteudo-titulo-principal">instalação dos pacotes da microsoft</h3>
-                    <h4 class="aba-conteudo-titulo-secundario">Ativação dos pacotes da microsoft via kms</h4>
+                    <h3 class="aba-conteudo-titulo-principal">Aferição de Sinais Vitais</h3>
+                    <h4 class="aba-conteudo-titulo-secundario">Pressão, temperatura, pulso e respiração</h4>
                     <div class="contador">
                         <div class="contador-digito">
                             <p class="contador-digito-numero" id="dias2"></p>
@@ -87,8 +301,8 @@
                     </div>
                 </div>
                 <div class="aba-conteudo">
-                    <h3 class="aba-conteudo-titulo-principal">Atualização de bios</h3>
-                    <h4 class="aba-conteudo-titulo-secundario">melhorias no sistema operacional</h4>
+                    <h3 class="aba-conteudo-titulo-principal">Administração Segura de Medicamentos</h3>
+                    <h4 class="aba-conteudo-titulo-secundario">Dosagem, horários e vias de administração</h4>
                     <div class="contador">
                         <div class="contador-digito">
                             <p class="contador-digito-numero" id="dias3"></p>
@@ -111,24 +325,129 @@
             </div>
         </div>
     </section>
-    <script src="main.js"></script>
-    <br> 
-</body>
-     <footer button class="btn"</button>
-           
-        <a href="https://github.com/professor-rafael" target="_blank" rel="noopener noreferrer">
-            <img src="github.png"></img>
-            <p>Github</p>
-        <a href="https://www.youtube.com/channel/UCBRq6fO_-P6yPOVbC0yZVmQ" target="_blank" rel="noopener noreferrer">
-            <img src="youtube.png"></img>
-            <p>Youtube</p>
-            <a href="https://api.whatsapp.com/send?phone=5543996561825" target="_blank" rel="noopener noreferrer">
-                <img src="Whats App.png"></img>
-                <p>Whats App</p>
-            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
-                <img src="ia.png"></img>
-                <p>Chat GPT</p>
-            </a>
+
+    <footer>
+        <a href="https://github.com/mv114?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <img src="github.png" alt="GitHub">
+            <p>GitHub</p>
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+            <img src="youtube.png" alt="YouTube">
+            <p>YouTube</p>
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=554399385851" target="_blank" rel="noopener noreferrer">
+            <img src="Whats App.png" alt="WhatsApp">
+            <p>WhatsApp</p>
+        </a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+            <img src="ia.png" alt="ChatGPT">
+            <p>Chat GPT</p>
         </a>
     </footer>
+
+    <script>
+        // Função para calcular o tempo até uma data alvo
+        function calcularTempo(dataAlvo, elementos) {
+            const agora = new Date().getTime();
+            const distancia = dataAlvo - agora;
+
+            if (distancia < 0) {
+                // Se a data já passou, reinicia para 7 dias depois
+                const novaData = new Date();
+                novaData.setDate(novaData.getDate() + 7);
+                return calcularTempo(novaData.getTime(), elementos);
+            }
+
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            if (elementos.dias) elementos.dias.textContent = dias;
+            if (elementos.horas) elementos.horas.textContent = horas;
+            if (elementos.minutos) elementos.minutos.textContent = minutos;
+            if (elementos.segundos) elementos.segundos.textContent = segundos;
+
+            return distancia;
+        }
+
+        // Configurar datas alvo para cada aba (diferentes prazos)
+        const dataAtual = new Date();
+        
+        // Aba 0 - Cuidados Básicos (15 dias)
+        const data0 = new Date();
+        data0.setDate(data0.getDate() + 15);
+        
+        // Aba 1 - Curativos (10 dias)
+        const data1 = new Date();
+        data1.setDate(data1.getDate() + 10);
+        
+        // Aba 2 - Sinais Vitais (7 dias)
+        const data2 = new Date();
+        data2.setDate(data2.getDate() + 7);
+        
+        // Aba 3 - Medicamentos (20 dias)
+        const data3 = new Date();
+        data3.setDate(data3.getDate() + 20);
+
+        // Elementos dos contadores
+        const elementos = [
+            {
+                dias: document.getElementById('dias0'),
+                horas: document.getElementById('horas0'),
+                minutos: document.getElementById('min0'),
+                segundos: document.getElementById('seg0')
+            },
+            {
+                dias: document.getElementById('dias1'),
+                horas: document.getElementById('horas1'),
+                minutos: document.getElementById('min1'),
+                segundos: document.getElementById('seg1')
+            },
+            {
+                dias: document.getElementById('dias2'),
+                horas: document.getElementById('horas2'),
+                minutos: document.getElementById('min2'),
+                segundos: document.getElementById('seg2')
+            },
+            {
+                dias: document.getElementById('dias3'),
+                horas: document.getElementById('horas3'),
+                minutos: document.getElementById('min3'),
+                segundos: document.getElementById('seg3')
+            }
+        ];
+
+        // Atualizar todos os contadores
+        function atualizarContadores() {
+            calcularTempo(data0.getTime(), elementos[0]);
+            calcularTempo(data1.getTime(), elementos[1]);
+            calcularTempo(data2.getTime(), elementos[2]);
+            calcularTempo(data3.getTime(), elementos[3]);
+        }
+
+        // Atualizar a cada segundo
+        atualizarContadores();
+        setInterval(atualizarContadores, 1000);
+
+        // Sistema de abas
+        const botoes = document.querySelectorAll('.botao');
+        const abas = document.querySelectorAll('.aba-conteudo');
+
+        botoes.forEach((botao, index) => {
+            botao.addEventListener('click', () => {
+                // Remover classe ativo de todos os botões
+                botoes.forEach(btn => btn.classList.remove('ativo'));
+                // Adicionar classe ativo ao botão clicado
+                botao.classList.add('ativo');
+                
+                // Remover classe ativo de todas as abas
+                abas.forEach(aba => aba.classList.remove('ativo'));
+                // Adicionar classe ativo à aba correspondente
+                abas[index].classList.add('ativo');
+            });
+        });
+    </script>
+</body>
+
 </html>
